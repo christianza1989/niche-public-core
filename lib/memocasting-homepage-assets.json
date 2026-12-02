@@ -1926,6 +1926,30 @@
       "bytes": 4864,
       "sha256": "5de23b957f409cb24eed930b17e26ffbd49c5b017f89f4dd3bab183c6df42b04",
       "type": "image/webp"
+    },
+    {
+      "path": "/memocasting-homepage/v1/media/asset-kit/couple-clasped-20261202-1122.webp",
+      "bytes": 187698,
+      "sha256": "a79691d15db51d496309b96ca6c0af96afbf4313080900fb7139281062e096b9",
+      "type": "image/webp"
+    },
+    {
+      "path": "/memocasting-homepage/v1/media/asset-kit/couple-clasped-20261202-360.webp",
+      "bytes": 26224,
+      "sha256": "ce3d2f58e8c6c3266cf14ac699386c52bfb30e563a7581461891bc83f8e4fc5d",
+      "type": "image/webp"
+    },
+    {
+      "path": "/memocasting-homepage/v1/media/asset-kit/couple-clasped-20261202-640.webp",
+      "bytes": 76564,
+      "sha256": "8352a56963dc9f6cac597cd219eac988b0045e9140a4266db4e7e6b0afabc59f",
+      "type": "image/webp"
+    },
+    {
+      "path": "/memocasting-homepage/v1/media/asset-kit/couple-clasped-20261202-800.webp",
+      "bytes": 110014,
+      "sha256": "7577b31ee212284f9fd1717f29e105a1ec4c22eedc58ca8062592e6977baa034",
+      "type": "image/webp"
     }
   ]
 }
