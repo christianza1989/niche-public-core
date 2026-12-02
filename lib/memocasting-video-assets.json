@@ -1,33 +1,6 @@
 {
-  "source": "24 savininko pateikti video; tikri kadrai, be generuotų scenų.",
+  "source": "23 savininko pateikti video; tikri kadrai, be generuotų scenų.",
   "items": [
-    {
-      "id": "moment-b8ef55c95632",
-      "title": "Prisilietimas tampa skulptūra",
-      "alt": "Tamsiaplaukė moteris juodais drabužiais pila mišinį į liejimo indą.",
-      "src": "/memocasting-homepage/v1/media/video-carousel-20261020/moment-b8ef55c95632.mp4",
-      "duration": 15.12,
-      "durationLabel": "0:15",
-      "width": 720,
-      "height": 1280,
-      "variants": [
-        {
-          "src": "/memocasting-homepage/v1/media/video-carousel-20261020/moment-b8ef55c95632-360.webp",
-          "width": 360,
-          "height": 640
-        },
-        {
-          "src": "/memocasting-homepage/v1/media/video-carousel-20261020/moment-b8ef55c95632-640.webp",
-          "width": 640,
-          "height": 1138
-        },
-        {
-          "src": "/memocasting-homepage/v1/media/video-carousel-20261020/moment-b8ef55c95632-720.webp",
-          "width": 720,
-          "height": 1280
-        }
-      ]
-    },
     {
       "id": "moment-2e7a942ef0b6",
       "title": "Mūsų vakaras dviese",

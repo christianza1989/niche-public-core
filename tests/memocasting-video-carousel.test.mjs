@@ -8,7 +8,8 @@ import {memoHomepageAsset} from '../lib/memocasting-homepage-assets.mjs';
 import pkg from '../content-packages/memocasting/content-package.json' with {type:'json'};
 
 test('all owner video and responsive poster bytes match the exact admitted immutable assets; no upscaled posters or duplicate clips',async()=>{
- assert.equal(catalogue.items.length,24);assert.equal(new Set(catalogue.items.map(v=>v.id)).size,24);
+ assert.equal(catalogue.items.length,23);assert.equal(new Set(catalogue.items.map(v=>v.id)).size,23);
+ assert.equal(catalogue.items[0].id,'moment-2e7a942ef0b6');assert.ok(catalogue.items.every(item=>item.id!=='moment-b8ef55c95632'));
  for(const item of catalogue.items){
   assert.ok(item.title&&item.alt&&item.duration>0);assert.match(item.durationLabel,/^\d+:\d{2}$/);assert.ok(item.variants.length);
   assert.ok(item.variants.every((v,i)=>v.width<=item.width&&(!i||v.width>item.variants[i-1].width)));
