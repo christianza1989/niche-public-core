@@ -20,7 +20,7 @@ export function MemoVideoCarousel(){
  const [viewport,api]=useEmblaCarousel({
   align:'start',containScroll:'trimSnaps',loop:true,skipSnaps:false,
   // Playing and operating a video must not become carousel gestures.
-  watchDrag:(_api,event)=>!(event.target instanceof Element&&event.target.closest('video,.memo-video-play-icon,.memo-video-close,.memo-video-retry')),
+  watchDrag:(_api,event)=>!(event.target instanceof Element&&event.target.closest('video,.memo-video-close,.memo-video-retry')),
   // Focus must never move the track while a visitor operates a play control.
   watchFocus:false,
  },[auto]);
@@ -57,11 +57,17 @@ export function MemoVideoCarousel(){
   const video=player.current;
   video.focus({preventScroll:true});
   const pause=()=>{if(document.hidden)video.pause();};
-  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.intersectionRatio<.2))video.pause();},{threshold:[0,.2]});
+  let seenInViewport=false;
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.intersectionRatio>=.2)seenInViewport=true;
+    else if(seenInViewport)video.pause();
+   }
+  },{threshold:[0,.2]});
   observer.observe(video);document.addEventListener('visibilitychange',pause);
   return()=>{video.pause();observer.disconnect();document.removeEventListener('visibilitychange',pause);};
  },[active]);
- const close=(id:string)=>{setActive(null);requestAnimationFrame(()=>section.current?.querySelector<HTMLButtonElement>(`[data-play="${id}"]`)?.focus({preventScroll:true}));};
+ const close=(id:string)=>{setActive(null);requestAnimationFrame(()=>section.current?.querySelector<HTMLAnchorElement>(`[data-play="${id}"]`)?.focus({preventScroll:true}));};
  // Keep the chosen card exactly where it is; only navigation moves the track.
  const start=(id:string)=>{
   auto.stop();
@@ -100,12 +106,17 @@ export function MemoVideoCarousel(){
        <button className="memo-video-close" type="button" onClick={()=>close(item.id)} aria-label={`Uždaryti video „${item.title}“`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
        {state==='loading'&&<span className="memo-video-status" role="status">Video kraunamas…</span>}
        {state==='error'&&<div className="memo-video-error" role="alert"><p>Nepavyko paleisti video.</p><button type="button" className="memo-video-retry" onClick={()=>{setState('loading');player.current?.load();void player.current?.play().catch(()=>{});}}>Bandyti dar kartą</button></div>}
-      </>:<button className="memo-video-play" type="button" data-play={item.id} onClick={()=>start(item.id)} aria-label={`Žiūrėti video „${item.title}“`}>
+      </>:<a className="memo-video-play" href={item.src} draggable={false} data-play={item.id}
+       onKeyDown={event=>{if(event.key===' ')event.preventDefault();}}
+       onKeyUp={event=>{if(event.key===' '&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();event.currentTarget.click();}}}
+       onClick={event=>{
+        if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();start(item.id);
+       }} aria-label={`Žiūrėti video „${item.title}“`}>
        <img src={poster.src} srcSet={item.variants.map(v=>`${v.src} ${v.width}w`).join(', ')} sizes="(max-width: 600px) 77vw, (max-width: 1000px) 40vw, 300px" width={poster.width} height={poster.height} alt={item.alt} loading="lazy" draggable={false}/>
        <span className="memo-video-play-icon"><Play/></span><span className="memo-video-duration">{item.durationLabel}</span>
-      </button>}
+      </a>}
      </div>
-     <noscript><a href={item.src}>Žiūrėti video</a></noscript>
     </article>;
    })}</div>
   </div>
