@@ -24,6 +24,11 @@ test('short desktop keeps the scroll story; phones, reduced motion and actual me
  assert.equal(homepageStoryMode({width:1280,height:630}),'scroll');
  assert.equal(homepageStoryMode({width:1280,height:500}),'scroll');
  assert.equal(homepageStoryMode({width:390,height:844}),'manual');
+ for(const width of [320,390,700]){
+  assert.equal(homepageStoryMode({width,phoneScroll:true}),'scroll');
+  assert.equal(homepageStoryMode({width,phoneScroll:true,motion:false}),'static');
+  assert.equal(homepageStoryMode({width,phoneScroll:true,failed:true}),'static');
+ }
  assert.equal(homepageStoryMode({width:1280,motion:false}),'static');
  assert.equal(homepageStoryMode({width:1280,failed:true}),'static');
 });
